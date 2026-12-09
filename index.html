@@ -575,27 +575,16 @@
         favorite: false
       },
       {
-        id: 'kogol-idf-portal',
-        title: 'קוגול צמיגים - החלפת / תיקון צמיגים',
+        id: 'ph-kogol',
+        title: 'מוקד קוגול צמיגים (אתר / וואטסאפ / מענה אנושי)',
         category: 'maintenance',
         subCategory: 'צמיגים ופנצ׳רים',
         network: 'civilian',
         url: 'https://b2cservice.kogol.co.il/idf/',
-        phone: '',
-        desc: 'פתיחת פנייה מקוונת בפורטל קוגול לצה״ל להחלפת או תיקון צמיגים.',
-        tags: 'קוגול, צמיגים, פנצר, פנצ׳ר, החלפת צמיגים, תיקון צמיגים, טופס, קישור, idf',
-        favorite: false
-      },
-      {
-        id: 'ph-kogol',
-        title: 'מוקד קוגול צמיגים (וואטסאפ / מענה אנושי)',
-        category: 'maintenance',
-        subCategory: 'צמיגים ופנצ׳רים',
-        network: 'civilian',
-        url: 'https://wa.me/972559505990',
+        whatsappUrl: 'https://wa.me/972559505990',
         phone: '04-6238653',
-        desc: 'מוקד שירות וטיפול בצמיגים בוואטסאפ (055-950-5990) ובמענה אנושי (04-6238653).',
-        tags: 'קוגול, צמיגים, פנצר, פנצ׳ר, וואטסאפ, מענה אנושי, 055-950-5990, 0559505990, 04-6238653',
+        desc: 'פתיחת קריאה להחלפת או תיקון צמיגים באתר קוגול לצה״ל, פנייה בוואטסאפ (055-950-5990) או מענה אנושי (04-6238653).',
+        tags: 'קוגול, צמיגים, פנצר, פנצ׳ר, החלפת צמיגים, תיקון צמיגים, וואטסאפ, מענה אנושי, אתר, קישור, idf, 055-950-5990, 0559505990, 04-6238653',
         favorite: false
       },
       {
@@ -984,7 +973,7 @@
       },
     ];
 
-    const STORAGE_KEY = 'idf_vehicle_officer_links_v38';
+    const STORAGE_KEY = 'idf_vehicle_officer_links_v39';
     const THEME_KEY = 'idf_vehicle_portal_theme';
 
     let state = {
@@ -1297,6 +1286,7 @@
         const catMeta = getCategoryMeta(item.category);
         const netBadge = getNetworkBadge(item);
         const hasUrl = Boolean(item.url && item.url.trim());
+        const hasWhatsappUrl = Boolean(item.whatsappUrl && item.whatsappUrl.trim());
         const hasPhone = Boolean(item.phone && item.phone.trim());
         const cleanPhone = hasPhone ? item.phone.trim().replace(/^tel:/, '') : '';
         const telHref = hasPhone ? `tel:${cleanPhone.replace(/\s+/g, '')}` : '';
@@ -1304,8 +1294,42 @@
         const card = document.createElement('article');
         card.className = 'bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-4 shadow-sm hover:shadow-md transition flex flex-col justify-between gap-3';
 
+        let topActionHtml = '';
         let primaryActionsHtml = '';
-        if (hasUrl && hasPhone) {
+        if (hasUrl && hasWhatsappUrl) {
+          topActionHtml = `
+            <a
+              href="${escapeHtml(item.url)}"
+              target="_blank" rel="noopener noreferrer"
+              class="w-full inline-flex items-center justify-center gap-1.5 h-10 px-3 rounded-xl font-bold text-xs shadow-sm transition active:scale-95 bg-idf-700 hover:bg-idf-600 dark:bg-yellow-400 dark:hover:bg-yellow-300 text-white dark:text-slate-950"
+            >
+              <span>פתיחת קישור (החלפת / תיקון צמיגים)</span>
+              <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+              </svg>
+            </a>
+          `;
+          primaryActionsHtml = `
+            <a
+              href="${escapeHtml(item.whatsappUrl)}"
+              target="_blank" rel="noopener noreferrer"
+              class="flex-1 inline-flex items-center justify-center gap-1.5 h-10 px-2.5 rounded-xl font-bold text-xs shadow-sm transition active:scale-95 bg-idf-700 hover:bg-idf-600 dark:bg-yellow-400 dark:hover:bg-yellow-300 text-white dark:text-slate-950 whitespace-nowrap"
+            >
+              <span>💬 וואטסאפ</span>
+              <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+              </svg>
+            </a>
+            ${hasPhone ? `
+            <a
+              href="${escapeHtml(telHref)}"
+              data-phone-copy="${escapeHtml(cleanPhone)}"
+              class="flex-1 inline-flex items-center justify-center gap-1.5 h-10 px-2.5 rounded-xl font-bold text-xs bg-emerald-600 hover:bg-emerald-700 text-white shadow-sm transition active:scale-95 whitespace-nowrap"
+            >
+              <span>📞 ${escapeHtml(cleanPhone)}</span>
+            </a>` : ''}
+          `;
+        } else if (hasUrl && hasPhone) {
           primaryActionsHtml = `
             <a
               href="${escapeHtml(item.url)}"
@@ -1390,7 +1414,9 @@
             <p class="text-xs text-slate-600 dark:text-slate-400 mt-1.5 leading-relaxed">${escapeHtml(item.desc)}</p>
           </div>
 
-          <div class="pt-3 border-t border-slate-100 dark:border-slate-800/80 flex items-center gap-1.5">
+          <div class="pt-3 border-t border-slate-100 dark:border-slate-800/80 flex flex-col gap-2">
+            ${topActionHtml}
+            <div class="flex items-center gap-1.5">
             ${primaryActionsHtml}
 
             <button
@@ -1416,6 +1442,7 @@
                 <path stroke-linecap="round" stroke-linejoin="round" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z" />
               </svg>
             </button>
+            </div>
           </div>
         `;
 
@@ -1468,11 +1495,13 @@
 
       const lines = [];
       if (item.url) lines.push(`🔗 ${item.url}`);
+      if (item.whatsappUrl) lines.push(`💬 ${item.whatsappUrl}`);
       if (item.phone) lines.push(`📞 ${item.phone}`);
       document.getElementById('qrUrlBox').textContent = lines.join(' | ');
 
       let shareMessage = `*${item.title}*\n${item.desc}`;
       if (item.url) shareMessage += `\n🔗 קישור: ${item.url}`;
+      if (item.whatsappUrl) shareMessage += `\n💬 וואטסאפ: ${item.whatsappUrl}`;
       if (item.phone) shareMessage += `\n📞 טלפון: ${item.phone}`;
 
       const waHref = `https://wa.me/?text=${encodeURIComponent(shareMessage)}`;
@@ -1562,6 +1591,7 @@
         } else if (action === 'copy') {
           const copyParts = [];
           if (item.url) copyParts.push(item.url);
+          if (item.whatsappUrl) copyParts.push(item.whatsappUrl);
           if (item.phone) copyParts.push(item.phone);
           if (!copyParts.length) copyParts.push(`${item.title}: ${item.desc}`);
           copyTextToClipboard(copyParts.join(' | '), 'הפרטים הועתקו ללוח 📋');
@@ -1579,6 +1609,7 @@
         const item = state.currentShareItem;
         let msg = `${item.title}\n${item.desc}`;
         if (item.url) msg += `\n🔗 קישור: ${item.url}`;
+        if (item.whatsappUrl) msg += `\n💬 וואטסאפ: ${item.whatsappUrl}`;
         if (item.phone) msg += `\n📞 טלפון: ${item.phone}`;
         copyTextToClipboard(msg, 'הודעה מוכנה לנהג הועתקה ללוח!');
       });
