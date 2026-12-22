@@ -21,7 +21,7 @@
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Rubik:wght@500;600;700;800;900&display=swap" rel="stylesheet">
   <script>
     tailwind.config = {
       darkMode: 'class',
@@ -47,12 +47,129 @@
     }
   </script>
   <style>
-    html, body, button, input, select, textarea, a {
-      font-family: 'Heebo', sans-serif;
+    :root {
+      --font-display: 'Rubik', 'Heebo', 'Noto Sans Hebrew', sans-serif;
+      --font-body: 'Heebo', 'Noto Sans Hebrew', sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+    }
+    html, body, input, select, textarea {
+      font-family: var(--font-body);
+    }
+    h1, h2, h3, h4, button, a, .font-extrabold, .font-bold {
+      font-family: var(--font-display);
+      letter-spacing: -0.015em;
+    }
+    .font-mono, [data-phone-copy], #visibleCount {
+      font-variant-numeric: tabular-nums;
     }
     body {
       -webkit-tap-highlight-color: transparent;
+      background-color: #f1f5f9;
+      background-image:
+        radial-gradient(ellipse 80% 45% at 50% -10%, rgba(37, 99, 235, 0.14), transparent 70%),
+        radial-gradient(ellipse 50% 35% at 90% 10%, rgba(6, 182, 212, 0.10), transparent 65%),
+        radial-gradient(rgba(15, 23, 42, 0.055) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 24px 24px;
+      background-attachment: fixed;
     }
+    html.dark body {
+      background-color: #060b18 !important;
+      background-image:
+        radial-gradient(ellipse 85% 45% at 50% -10%, rgba(37, 99, 235, 0.28), transparent 70%),
+        radial-gradient(ellipse 45% 35% at 15% 20%, rgba(6, 182, 212, 0.16), transparent 65%),
+        radial-gradient(ellipse 40% 30% at 88% 85%, rgba(234, 179, 8, 0.08), transparent 65%),
+        radial-gradient(rgba(148, 163, 184, 0.08) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 100% 100%, 26px 26px;
+      background-attachment: fixed;
+    }
+
+    /* Futuristic Glass Command Header */
+    header {
+      background: linear-gradient(135deg, rgba(15, 23, 42, 0.92) 0%, rgba(23, 37, 84, 0.92) 55%, rgba(12, 74, 110, 0.88) 100%) !important;
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border-bottom: 1px solid rgba(56, 189, 248, 0.28) !important;
+      box-shadow: 0 10px 32px -12px rgba(2, 6, 23, 0.55), inset 0 -1px 0 rgba(250, 204, 21, 0.18) !important;
+    }
+    html.dark header {
+      background: linear-gradient(135deg, rgba(6, 11, 24, 0.88) 0%, rgba(15, 23, 42, 0.90) 60%, rgba(12, 36, 68, 0.86) 100%) !important;
+      border-bottom: 1px solid rgba(56, 189, 248, 0.25) !important;
+    }
+    header h1 {
+      background: linear-gradient(90deg, #ffffff 0%, #e0f2fe 65%, #fde047 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      font-weight: 900 !important;
+      letter-spacing: -0.02em;
+    }
+
+    /* Glowing Search Bar */
+    #searchInput {
+      background: rgba(255, 255, 255, 0.92) !important;
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(148, 163, 184, 0.35) !important;
+      transition: all 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    #searchInput:focus {
+      border-color: rgba(14, 165, 233, 0.8) !important;
+      box-shadow: 0 0 0 4px rgba(14, 165, 233, 0.18), 0 8px 24px -8px rgba(14, 165, 233, 0.35) !important;
+    }
+    html.dark #searchInput {
+      background: rgba(15, 23, 42, 0.78) !important;
+      border-color: rgba(56, 189, 248, 0.25) !important;
+    }
+
+    /* Glassmorphic Category Tiles & Link Cards with Futuristic Hover Rim */
+    @keyframes cardRise {
+      from { opacity: 0; transform: translateY(8px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    #mainCategoriesGrid > button,
+    #linksGrid > article {
+      background: rgba(255, 255, 255, 0.84) !important;
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(148, 163, 184, 0.26) !important;
+      box-shadow: 0 4px 18px -6px rgba(15, 23, 42, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.9) !important;
+      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.22s ease, box-shadow 0.22s ease !important;
+      animation: cardRise 0.28s ease-out both;
+    }
+    #mainCategoriesGrid > button:hover,
+    #linksGrid > article:hover {
+      transform: translateY(-3px);
+      border-color: rgba(14, 165, 233, 0.55) !important;
+      box-shadow: 0 14px 30px -10px rgba(37, 99, 235, 0.22), 0 0 0 1px rgba(14, 165, 233, 0.22) !important;
+    }
+    html.dark #mainCategoriesGrid > button,
+    html.dark #linksGrid > article {
+      background: linear-gradient(160deg, rgba(15, 23, 42, 0.82) 0%, rgba(15, 23, 42, 0.62) 100%) !important;
+      border: 1px solid rgba(56, 189, 248, 0.16) !important;
+      box-shadow: 0 8px 24px -10px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.06) !important;
+    }
+    html.dark #mainCategoriesGrid > button:hover,
+    html.dark #linksGrid > article:hover {
+      border-color: rgba(56, 189, 248, 0.55) !important;
+      box-shadow: 0 16px 34px -10px rgba(14, 165, 233, 0.28), 0 0 0 1px rgba(56, 189, 248, 0.25) !important;
+    }
+
+    /* Futuristic AI Co-Pilot Floating Button */
+    #btnOpenAssistant {
+      background: linear-gradient(135deg, #1d4ed8 0%, #0284c7 55%, #06b6d4 100%) !important;
+      border: 1px solid rgba(186, 230, 253, 0.45) !important;
+      box-shadow: 0 12px 30px -6px rgba(2, 132, 199, 0.58), 0 0 0 1px rgba(56, 189, 248, 0.25) !important;
+      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s ease !important;
+    }
+    #btnOpenAssistant:hover {
+      transform: translateY(-2px) scale(1.02);
+      box-shadow: 0 16px 36px -6px rgba(6, 182, 212, 0.68), 0 0 0 2px rgba(125, 211, 252, 0.35) !important;
+    }
+    html.dark #btnOpenAssistant {
+      background: linear-gradient(135deg, #facc15 0%, #f59e0b 100%) !important;
+      color: #020617 !important;
+      border: 1px solid rgba(254, 240, 138, 0.7) !important;
+      box-shadow: 0 12px 32px -6px rgba(245, 158, 11, 0.55) !important;
+    }
+
     .no-scrollbar::-webkit-scrollbar {
       display: none;
     }
@@ -164,6 +281,27 @@
       <div class="flex items-center justify-between">
         <h2 class="text-base sm:text-lg font-extrabold text-idf-800 dark:text-yellow-300">בחר קטגוריה ראשית</h2>
         <span class="text-xs font-semibold text-slate-500 dark:text-slate-400">כל הכלים והמוקדים מחולקים לפי נושאים</span>
+      </div>
+
+      <!-- Smart Mobile PWA Install Banner -->
+      <div id="pwaInstallBanner" class="hidden mb-4 bg-idf-50 dark:bg-idf-900/40 border border-idf-200 dark:border-idf-700/60 rounded-2xl p-3 shadow-sm flex items-center justify-between gap-2.5">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <span class="text-xl shrink-0">📲</span>
+          <div class="min-w-0">
+            <div class="text-xs font-extrabold text-idf-900 dark:text-white">התקן את הפורטל כאפליקציה בנייד</div>
+            <p id="pwaInstallHint" class="text-[11px] text-slate-600 dark:text-slate-300 mt-0.5 leading-snug">
+              גישה מהירה ממסך הבית ועבודה גם בלי קליטה בשטח.
+            </p>
+          </div>
+        </div>
+        <div class="flex items-center gap-1.5 shrink-0">
+          <button id="btnPwaInstallNow" type="button" class="hidden px-3 py-1.5 rounded-xl bg-idf-700 hover:bg-idf-600 dark:bg-yellow-400 dark:hover:bg-yellow-300 text-white dark:text-slate-950 font-bold text-xs transition active:scale-95">
+            התקן
+          </button>
+          <button id="btnDismissPwaBanner" type="button" title="סגור" aria-label="סגור" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 dark:hover:text-white hover:bg-white/60 dark:hover:bg-slate-800 transition">
+            ✕
+          </button>
+        </div>
       </div>
 
       <!-- My Favorites Quick Access (Home) -->
@@ -1880,8 +2018,13 @@
               </div>
             </div>
 
+            ${item.category === 'useful-gear' && item.logo ? `
+            <a href="${escapeHtml(item.url || '#')}" target="_blank" rel="noopener noreferrer" class="relative block mb-3 rounded-xl bg-white p-2 border border-slate-200/80 dark:border-slate-700/80 overflow-hidden shadow-inner group">
+              ${item.price ? `<span class="absolute top-2 left-2 z-10 px-2.5 py-1 rounded-lg bg-emerald-600 text-white text-xs font-extrabold shadow-md">${escapeHtml(item.price)}</span>` : ''}
+              <img src="${escapeHtml(item.logo)}" alt="${escapeHtml(item.title)}" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentElement.remove()" class="w-full h-40 object-contain mx-auto transition duration-300 group-hover:scale-105" />
+            </a>` : ''}
             <div class="flex items-center gap-3">
-              ${item.logo ? `<img src="${item.logo}" alt="${escapeHtml(item.title)}" class="w-11 h-11 object-contain rounded-xl bg-white p-1 border border-slate-200 dark:border-slate-700 shrink-0" />` : ''}
+              ${item.logo && item.category !== 'useful-gear' ? `<img src="${item.logo}" alt="${escapeHtml(item.title)}" class="w-11 h-11 object-contain rounded-xl bg-white p-1 border border-slate-200 dark:border-slate-700 shrink-0" />` : ''}
               <h3 class="text-base font-extrabold text-slate-900 dark:text-white leading-snug">${escapeHtml(item.title)}</h3>
             </div>
             <p class="text-xs text-slate-600 dark:text-slate-400 mt-1.5 leading-relaxed">${escapeHtml(item.desc)}</p>
@@ -2284,9 +2427,24 @@
         'לנו', 'להם', 'אותו', 'אותה', 'אותם', 'עליו', 'עליה', 'אותי', 'פשוט'
       ]);
 
+      // מילים קצרות או כלליות מדי שלא יכולות להפעיל תשובה לבדן ללא מילת תחום חזקה
+      const WEAK_AMBIGUOUS_TOKENS = new Set([
+        'בת', 'בן', 'בני', 'בנות', 'גיל', 'שם', 'סוג', 'זמן', 'יום', 'שנה', 'חודש',
+        'חדש', 'חדשה', 'ישן', 'טובה', 'גדול', 'קטן', 'עובד', 'עובדת', 'קיים', 'קיימת',
+        'אתר', 'תוכנה', 'אפליקציה', 'פורטל', 'מערכת', 'קישור', 'טלפון', 'מספר', 'מוקד'
+      ]);
+
+      function isStrongToken(tok) {
+        const st = stripHePrefix(tok);
+        if (WEAK_AMBIGUOUS_TOKENS.has(tok) || WEAK_AMBIGUOUS_TOKENS.has(st)) return false;
+        return st.length >= 3 || tok.length >= 3;
+      }
+
       function getMeaningfulTokens(normalizedQuery) {
-        return normalizedQuery
-          .split(' ')
+        // הסרת ביטויי גיל כלליים ("בת כמה" / "בן כמה") כדי שלא יתאימו בטעות ל"בן/בת זוג"
+        const cleaned = normalizedQuery.replace(/(?:^|\s)(?:בת|בן|בני|בנות)\s+כמה(?=\s|$)/g, ' ').trim();
+        return cleaned
+          .split(/\s+/)
           .filter(t => t.length >= 2 && !HE_ASSISTANT_STOPWORDS.has(t));
       }
 
@@ -2447,25 +2605,31 @@
             const ansN = normalizeHebrew(kb.answer);
             let score = 0;
             let matchedTokens = 0;
+            let strongMatchedTokens = 0;
             let hasDirectMatch = false;
 
             if (cleanPhrase.length >= 4 && (titleN.includes(cleanPhrase) || kwN.includes(cleanPhrase))) {
               score += 24;
               hasDirectMatch = true;
+              strongMatchedTokens++;
             }
 
             rawTokens.forEach(tok => {
               let tokHit = false;
-              if (hasWordMatch(kwN, tok)) { score += 10; tokHit = true; hasDirectMatch = true; }
-              if (hasWordMatch(titleN, tok)) { score += 8; tokHit = true; hasDirectMatch = true; }
-              if (hasWordMatch(ansN, tok)) { score += 2.5; tokHit = true; }
-              if (tokHit) matchedTokens++;
+              const strong = isStrongToken(tok);
+              if (hasWordMatch(kwN, tok)) { score += strong ? 10 : 3; tokHit = true; if (strong) hasDirectMatch = true; }
+              if (hasWordMatch(titleN, tok)) { score += strong ? 8 : 2; tokHit = true; if (strong) hasDirectMatch = true; }
+              if (hasWordMatch(ansN, tok)) { score += strong ? 2.5 : 1; tokHit = true; }
+              if (tokHit) {
+                matchedTokens++;
+                if (strong) strongMatchedTokens++;
+              }
             });
 
             const coverage = matchedTokens / rawTokens.length;
             const passesCoverage = rawTokens.length === 1
-              ? (hasDirectMatch && score >= 10)
-              : (hasDirectMatch && coverage >= 0.5 && score >= 12);
+              ? (hasDirectMatch && strongMatchedTokens >= 1 && score >= 10)
+              : (hasDirectMatch && strongMatchedTokens >= 1 && coverage >= 0.5 && score >= 14);
 
             return { kb, score, passesCoverage };
           }).filter(x => x.passesCoverage).sort((a, b) => b.score - a.score).slice(0, 1);
@@ -2513,10 +2677,11 @@
 
             rawTokens.forEach(tok => {
               let tokHit = false;
-              if (hasWordMatch(titleN, tok)) { score += 9; tokHit = true; hasDirectMatch = true; }
-              if (hasWordMatch(tagsN, tok)) { score += 7; tokHit = true; hasDirectMatch = true; }
-              if (hasWordMatch(subN, tok)) { score += 5; tokHit = true; hasDirectMatch = true; }
-              if (phoneN && phoneN.includes(tok) && tok.length >= 4) { score += 12; tokHit = true; hasDirectMatch = true; }
+              const strong = isStrongToken(tok);
+              if (hasWordMatch(titleN, tok)) { score += 9; tokHit = true; if (strong) hasDirectMatch = true; }
+              if (hasWordMatch(tagsN, tok)) { score += 7; tokHit = true; if (strong) hasDirectMatch = true; }
+              if (hasWordMatch(subN, tok)) { score += 5; tokHit = true; if (strong) hasDirectMatch = true; }
+              if (phoneN && phoneN.includes(tok) && tok.length >= 4) { score += 12; tokHit = true; if (strong) hasDirectMatch = true; }
               if (hasWordMatch(descN, tok)) { score += 2.5; tokHit = true; }
               if (tokHit) matchedTokens++;
             });
@@ -2577,6 +2742,8 @@
               const url = cols[3] || '';
               const badge = cols[4] || '';
               const kw = cols[5] || '';
+              const imgUrl = (cols[6] || '').trim();
+              const priceText = (cols[7] || '').trim();
               return normalizeItem({
                 id: 'gear-live-' + idx,
                 title: title,
@@ -2584,8 +2751,10 @@
                 subCategory: subCat,
                 network: 'civilian',
                 url: url,
-                urlLabel: 'לרכישה ב-AliExpress',
+                urlLabel: priceText ? ('לרכישה ב-AliExpress · ' + priceText) : 'לרכישה ב-AliExpress',
                 phone: '',
+                price: priceText,
+                logo: /^https?:\/\//i.test(imgUrl) ? imgUrl : '',
                 desc: descBase + (badge ? ' (' + badge + ')' : ''),
                 tags: [kw, subCat, badge].filter(Boolean).join(', '),
                 favorite: false
@@ -2832,6 +3001,59 @@
           }
         }
       });
+
+      // Offline Service Worker Registration (HTTPS / GitHub Pages)
+      if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
+        window.addEventListener('load', () => {
+          navigator.serviceWorker.register('./sw.js').catch(() => {});
+        });
+      }
+
+      // Smart Mobile PWA Install Banner (Android native prompt + iOS Safari guide)
+      (() => {
+        const banner = document.getElementById('pwaInstallBanner');
+        const hint = document.getElementById('pwaInstallHint');
+        const btnInstall = document.getElementById('btnPwaInstallNow');
+        const btnDismiss = document.getElementById('btnDismissPwaBanner');
+        if (!banner) return;
+
+        const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+        const dismissed = localStorage.getItem('idf_pwa_banner_dismissed') === '1';
+        if (isStandalone || dismissed) return;
+
+        let deferredPrompt = null;
+        const isIos = /iphone|ipad|ipod/i.test(navigator.userAgent);
+        const isMobile = /android|iphone|ipad|ipod|mobile/i.test(navigator.userAgent);
+
+        if (isIos) {
+          if (hint) hint.textContent = 'באייפון: לחץ על כפתור השיתוף ⬆️ למטה ובחר "הוסף למסך הבית".';
+          banner.classList.remove('hidden');
+        } else if (isMobile) {
+          if (hint) hint.textContent = 'לחץ על תפריט הדפדפן (⋮) ובחר "הוסף למסך הבית" לגישה מהירה גם ללא קליטה.';
+          banner.classList.remove('hidden');
+        }
+
+        window.addEventListener('beforeinstallprompt', (e) => {
+          e.preventDefault();
+          deferredPrompt = e;
+          if (hint) hint.textContent = 'גישה מהירה ממסך הבית ועבודה מלאה גם ללא קליטה בשטח.';
+          btnInstall?.classList.remove('hidden');
+          banner.classList.remove('hidden');
+        });
+
+        btnInstall?.addEventListener('click', async () => {
+          if (!deferredPrompt) return;
+          deferredPrompt.prompt();
+          try { await deferredPrompt.userChoice; } catch (_) {}
+          deferredPrompt = null;
+          banner.classList.add('hidden');
+        });
+
+        btnDismiss?.addEventListener('click', () => {
+          banner.classList.add('hidden');
+          try { localStorage.setItem('idf_pwa_banner_dismissed', '1'); } catch (_) {}
+        });
+      })();
     });
   </script>
 </body>
